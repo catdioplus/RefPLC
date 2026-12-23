@@ -17,9 +17,9 @@
 <meta name="description" content="RefPLC uses one unaligned reference to restore an image at 4× resolution. Explore interactive comparisons, reference conditions, latent recovery and pixel modulation.">
 <link rel="icon" href="assets/refplc.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=c2897ba73c">
-<link rel="stylesheet" href="polished.css?v=1f9c036318">
+<link rel="stylesheet" href="polished.css?v=9dcb557ef9">
 <script src="links.js?v=92fc0f5872" defer></script>
-<script src="main.js?v=c29ec735a2" defer></script>
+<script src="main.js?v=3147e7aa68" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#gallery">Skip to the gallery</a>
@@ -74,30 +74,30 @@
         </div>
       </div>
       <div class="showcase" role="group" aria-label="Restorations from the paper and its appendix">
-        <div id="compare" class="comparison" data-scene="studio" style="--at:29%;--focus:50% 48%">
-          <img class="after" src="assets/paper/studio-ours.webp" width="576" height="384" fetchpriority="high" alt="RefPLC restoration of a child and an adult in a playroom" draggable="false">
-          <img class="before" src="assets/paper/studio-lq.webp" width="576" height="384" fetchpriority="high" alt="Low-quality input of the playroom" draggable="false">
+        <div id="compare" class="comparison" data-scene="mask" style="--at:45%;--focus:50% 3%">
+          <img class="after" src="assets/paper/mask-ours.webp" width="576" height="768" fetchpriority="high" alt="RefPLC restoration of the masked portrait" draggable="false">
+          <img class="before" src="assets/paper/mask-lq.webp" width="576" height="768" fetchpriority="high" alt="Low-quality input of the masked portrait" draggable="false">
           <span class="img-label left-label">Input</span><span class="img-label right-label">RefPLC <b>4×</b></span>
           <span class="seam" aria-hidden="true"><span><svg><use href="#i-grab"/></svg></span></span>
-          <input class="wipe" type="range" min="0" max="100" value="29" step="0.1" aria-label="Drag to compare the input on the left and RefPLC on the right">
+          <input class="wipe" type="range" min="0" max="100" value="45" step="0.1" aria-label="Drag to compare the input on the left and RefPLC on the right">
           <button type="button" class="open-stage icon-btn" title="Enlarge and zoom" aria-label="Enlarge and zoom"><svg><use href="#i-expand"/></svg></button>
         </div>
         <div class="photo-rail">
           <div class="scene-chooser">
             <div class="scene-meta">
-              <span id="frame-title" aria-live="polite" aria-atomic="true">Playroom</span>
+              <span id="frame-title" aria-live="polite" aria-atomic="true">Masked portrait</span>
               <div class="scene-controls">
                 <button type="button" id="previous-scene" aria-label="Previous scene" aria-controls="compare"><svg><use href="#i-prev"/></svg></button>
-                <span class="scene-count" aria-hidden="true"><b id="scene-number">01</b> / 05</span>
+                <span class="scene-count" aria-hidden="true"><b id="scene-number">01</b> / 03</span>
                 <button type="button" id="next-scene" aria-label="Next scene" aria-controls="compare"><svg><use href="#i-next"/></svg></button>
               </div>
             </div>
             <div class="reel" role="group" id="reel" aria-label="Choose a comparison scene"></div>
-            <span class="hint"><svg><use href="#i-split"/></svg> <span>Drag to compare<span class="extra" id="scene-tip"> facial contours and fabric folds</span></span></span>
+            <span class="hint"><svg><use href="#i-split"/></svg> <span>Drag to compare<span class="extra" id="scene-tip"> the eyes and the mask edge</span></span></span>
           </div>
           <button class="ref-inset" type="button" aria-label="Enlarge reference image" aria-haspopup="dialog">
             <span class="reference-heading">Reference<svg aria-hidden="true"><use href="#i-expand"/></svg></span>
-            <span class="reference-image"><img src="assets/paper/studio-ref.webp" width="576" height="384" fetchpriority="high" draggable="false" alt="Unaligned reference for the playroom"></span>
+            <span class="reference-image"><img src="assets/paper/mask-ref.webp" width="576" height="761" fetchpriority="high" draggable="false" alt="Unaligned reference for the masked portrait"></span>
           </button>
         </div>
       </div>

@@ -88,11 +88,11 @@
     return range;
   }
   const main = $('#compare');
-  const slider = setupWipe(main, 29);
+  const slider = setupWipe(main, 45);
   const reel = $('#reel');
   // Only the alternate layout uses a dynamic figure index.
   const source={
-    studio:['5',9],mask:['J.7',37],songbird:['3b',5],numerals:['J.5',36],scroll:['J.1',35],
+    mask:['J.7',37],songbird:['3b',5],numerals:['J.5',36],
     group:['4',7],cafe:['J.2',35],glasses:['J.6',36],egret:['J.8',38],portrait:['J.8',38],heron:['6',10]
   };
   const cite=(id,index)=>{
@@ -102,18 +102,14 @@
     a.setAttribute('aria-label','View Figure '+fig+' on page '+page+' of the paper');
   };
   const scenes = [
-    ['studio','Playroom','The child’s face, the adult’s posture and the folds of the clothing.',29,'50% 48%'],
     ['mask','Masked portrait','The eyes, mask boundary and strands of hair.',45,'50% 3%'],
     ['songbird','Songbird','The detail of the wing feathers and the outline of the bird.',39,'50% 31%'],
-    ['numerals','Numerals','Fine strokes and interior gaps in the hanging numerals.',47,'50% 48%'],
-    ['scroll','Manuscript','The rolled edge of the manuscript and its paper texture.',43,'50% 49%']
+    ['numerals','Numerals','Fine strokes and interior gaps in the hanging numerals.',47,'50% 48%']
   ];
   const details={
-    studio:'facial contours and fabric folds', mask:'the eyes and the mask edge',
-    songbird:'fine feathers along the wing', numerals:'strokes and gaps in the numerals',
-    scroll:'the rolled edge and paper texture'
+    mask:'the eyes and the mask edge',
+    songbird:'fine feathers along the wing', numerals:'strokes and gaps in the numerals'
   };
-  if(creative)scenes.unshift(scenes.splice(1,1)[0]);
   const thumbButton = (label,src,selected) => {
     const button = document.createElement('button');
     button.type = 'button'; button.title = label; button.setAttribute('aria-label', label);
@@ -187,11 +183,9 @@
   const examples={
     single:[
       ['group','Group portrait',4/3,'The restored faces follow the arrangement in the input, even with a different group pose in the reference.'],
-      ['studio','Playroom',1.5,'RefPLC keeps the child’s position and the adult’s pose while restoring the folds of their clothing.'],
       ['cafe','Café portrait',1.5,'The inset shows the knit pattern along the hat and the contours around the eyes.'],
       ['numerals','Suspended numerals',1.5,'Thin strokes and open spaces distinguish the overlapping numerals.'],
       ['glasses','Sunglasses',576/329,'The close-up shows the glasses, cheek and fine facial hair.'],
-      ['scroll','Manuscript',576/329,'The rolled edge and the paper surface stay distinct in warm light.'],
       ['mask','Masked portrait',.75,'The restored image follows the target pose along the hair, mask and clothing.']
     ],
     external:[

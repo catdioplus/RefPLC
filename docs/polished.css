@@ -17,8 +17,8 @@
 .scene-controls svg{width:17px;height:17px}
 .scene-count{color:#c1c2ce;font-size:.875rem;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scene-count b{color:var(--pink);font-weight:610}
-.reel{grid-auto-columns:minmax(0,1fr);gap:clamp(8px,.75vw,13px)}
-.reel img{aspect-ratio:1.14;opacity:.8}
+.reel{grid-auto-columns:minmax(0,1fr);gap:6%}
+.reel img{aspect-ratio:1.82;opacity:.8}
 .hint{color:#d1d2dd;font-size:.895rem;line-height:1.35;gap:8px;align-self:flex-start}
 .hint svg{width:17px;height:17px}
 .photo-rail .ref-inset{display:flex;flex-direction:column;gap:var(--spacing);min-width:0;align-self:start;height:auto;cursor:zoom-in}
@@ -55,7 +55,7 @@
 .diagram-description p{max-width:90ch}
 @media(min-width:591px){
   .scene-chooser{grid-template-rows:var(--control) auto 1fr}
-  .reel img{aspect-ratio:1.02}
+  .reel img{aspect-ratio:1.65}
   .scene-chooser .hint{align-self:center;line-height:1.55;gap:12px}
   .hint svg{width:19px;height:19px;color:#ffadc9}
 }
@@ -64,6 +64,7 @@
 }
 @media(min-width:981px) and (max-width:1199px), (min-width:591px) and (max-width:700px){
   .photo-rail{--control:32px;--spacing:10px;gap:22px;margin-top:16px}
+  .reel{gap:8%}
   .scene-controls{gap:6px}
   .scene-count{font-size:.8rem;gap:4px}
   .hint{font-size:.84rem}
@@ -83,7 +84,7 @@
   #middle-switch button{padding-inline:9px;font-size:.83rem;min-height:28px}
   .gallery-toolbar .inline-tools{gap:7px;justify-content:flex-start}
   .gallery-toolbar .subtle{white-space:nowrap}
-  .gallery-strip:has(button:nth-child(8)){grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row;row-gap:12px}
+  .gallery-strip:has(button:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;row-gap:12px}
   .gallery-strip img{aspect-ratio:1.35}
   #external-detail :is(td,th){padding-inline:clamp(5px,1.5vw,10px);font-size:clamp(.75rem,3.35vw,.9rem)}
 }
@@ -99,7 +100,7 @@
   .photo-rail .ref-inset .reference-heading svg{width:16px;height:16px}
   .photo-rail .ref-inset .reference-image{border-radius:8px}
   .reel{gap:6px}
-  .reel img{aspect-ratio:.75}
+  .reel img{aspect-ratio:1.36}
   .hint{font-size:.79rem;gap:5px}
   .hint svg{width:15px;height:15px}
 }
@@ -138,7 +139,7 @@
   .scene-controls{gap:5px}
   .scene-count,.hint .extra{display:none}
   .reel{gap:7px}
-  .reel img{aspect-ratio:.92}
+  .reel img{aspect-ratio:1.67}
   .scene-chooser .hint{font-size:.83rem;gap:6px}
   .hint svg{width:16px;height:16px}
   .seam>span{height:38px;width:38px}
