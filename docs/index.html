@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090e">
+<title>RefPLC: Latent Recovery and State-Conditioned Pixel Modulation for Reference-Based Super-Resolution</title>
+<meta name="citation_title" content="RefPLC: Latent Recovery and State-Conditioned Pixel Modulation for Reference-Based Super-Resolution">
+<meta name="citation_author" content="Wenbin Wang">
+<meta name="citation_author" content="Shuo Zhang">
+<meta name="citation_author" content="Xiaochao Qu">
+<meta name="citation_author" content="Luoqi Liu">
+<meta name="citation_author" content="Ting Liu">
+<meta name="citation_author" content="Yebin Liu">
+<meta name="citation_conference_title" content="The Fifteenth International Conference on Learning Representations">
+<meta name="citation_publication_date" content="2027">
+<meta name="description" content="RefPLC uses one unaligned reference to restore an image at 4× resolution. Explore interactive comparisons, reference conditions, latent recovery and pixel modulation.">
+<link rel="icon" href="assets/refplc.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=c2897ba73c">
+<link rel="stylesheet" href="polished.css?v=1f9c036318">
+<script src="links.js?v=92fc0f5872" defer></script>
+<script src="main.js?v=c29ec735a2" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#gallery">Skip to the gallery</a>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 6h8v7.3c0 4.6-3.5 6.8-7 6.9v-3.1c2.5-.4 3.3-1.5 3.4-3H3zm11 0h8v7.3c0 4.6-3.5 6.8-7 6.9v-3.1c2.5-.4 3.3-1.5 3.4-3H14z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+  <symbol id="i-grab" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7M10.5 7v7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><path d="M12 2v20M8 5H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+<header class="mast">
+  <div class="frame bar">
+    <a class="brand" href="#top"><img alt="" src="assets/refplc.svg" width="33" height="33">RefPLC</a>
+    <nav id="nav" aria-label="On this page">
+      <a href="#overview" aria-current="location">Overview</a><a href="#gallery">Gallery</a><a href="#study">Reference study</a><a href="#method">Method</a><a href="#results">Results</a><a href="#dataset">Dataset</a>
+    </nav>
+    <img class="meitu" src="assets/meitu.png" alt="Meitu 美图" width="277" height="48">
+    <button type="button" class="menu icon-btn" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<main>
+<section id="overview" aria-labelledby="title">
+  <div class="hero">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="frame cover">
+      <div class="identity">
+        <h1 id="title"><span class="wordmark">Ref<span>PLC</span><span class="sr">:</span></span> <span class="paper-title"><span>Latent Recovery and <span>State-Conditioned</span></span> <span>Pixel Modulation for <span>Reference-Based</span></span> <span>Super-Resolution</span></span></h1>
+        <div class="byline">
+          <div class="authors">
+            <span>Wenbin Wang<sup>1</sup></span><span>Shuo Zhang<sup>1</sup></span><span>Xiaochao Qu<sup>2</sup></span>
+            <span>Luoqi Liu<sup>3</sup></span><span>Ting Liu<sup>2</sup></span><span>Yebin Liu<sup>4</sup></span>
+          </div>
+          <div class="institutes">
+            <span><sup>1</sup> Beijing Jiaotong University, CN</span><span><sup>2</sup> Meitu Inc., CN</span>
+            <span><sup>3</sup> Meitu Inc., HK</span><span><sup>4</sup> Tsinghua University, CN</span>
+          </div>
+        </div>
+        <div class="resources">
+          <a class="action primary" href="https://openreview.net/forum?id=y5Zt9Rq8J1" target="_blank" rel="noopener noreferrer" data-paper title="View paper on OpenReview"><svg><use href="#i-paper"/></svg>Paper</a>
+          <a class="action dataset-link" role="link" aria-disabled="true" title="Dataset coming soon" aria-label="Dataset coming soon"><svg><use href="#i-data"/></svg><span class="dataset-label">Dataset<small class="availability">Coming soon</small></span></a>
+          <a class="action" href="#citation"><svg><use href="#i-quote"/></svg>BibTeX</a>
+        </div>
+      </div>
+      <div class="showcase" role="group" aria-label="Restorations from the paper and its appendix">
+        <div id="compare" class="comparison" data-scene="studio" style="--at:29%;--focus:50% 48%">
+          <img class="after" src="assets/paper/studio-ours.webp" width="576" height="384" fetchpriority="high" alt="RefPLC restoration of a child and an adult in a playroom" draggable="false">
+          <img class="before" src="assets/paper/studio-lq.webp" width="576" height="384" fetchpriority="high" alt="Low-quality input of the playroom" draggable="false">
+          <span class="img-label left-label">Input</span><span class="img-label right-label">RefPLC <b>4×</b></span>
+          <span class="seam" aria-hidden="true"><span><svg><use href="#i-grab"/></svg></span></span>
+          <input class="wipe" type="range" min="0" max="100" value="29" step="0.1" aria-label="Drag to compare the input on the left and RefPLC on the right">
+          <button type="button" class="open-stage icon-btn" title="Enlarge and zoom" aria-label="Enlarge and zoom"><svg><use href="#i-expand"/></svg></button>
+        </div>
+        <div class="photo-rail">
+          <div class="scene-chooser">
+            <div class="scene-meta">
+              <span id="frame-title" aria-live="polite" aria-atomic="true">Playroom</span>
+              <div class="scene-controls">
+                <button type="button" id="previous-scene" aria-label="Previous scene" aria-controls="compare"><svg><use href="#i-prev"/></svg></button>
+                <span class="scene-count" aria-hidden="true"><b id="scene-number">01</b> / 05</span>
+                <button type="button" id="next-scene" aria-label="Next scene" aria-controls="compare"><svg><use href="#i-next"/></svg></button>
+              </div>
+            </div>
+            <div class="reel" role="group" id="reel" aria-label="Choose a comparison scene"></div>
+            <span class="hint"><svg><use href="#i-split"/></svg> <span>Drag to compare<span class="extra" id="scene-tip"> facial contours and fabric folds</span></span></span>
+          </div>
+          <button class="ref-inset" type="button" aria-label="Enlarge reference image" aria-haspopup="dialog">
+            <span class="reference-heading">Reference<svg aria-hidden="true"><use href="#i-expand"/></svg></span>
+            <span class="reference-image"><img src="assets/paper/studio-ref.webp" width="576" height="384" fetchpriority="high" draggable="false" alt="Unaligned reference for the playroom"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="stats frame" aria-label="Key results">
+    <div><strong>+1.89 <small>dB</small></strong><p>PSNR over adapted PiD<span>Single717 · RGB</span></p></div>
+    <div><strong>+4.02</strong><p>MUSIQ over adapted PiD<span>Single717 · 717 targets</span></p></div>
+    <div><strong>+0.761 <small>dB</small></strong><p>PSNR with a Top reference<span>90 targets · vs. no reference</span></p></div>
+  </div>
+  <div class="inner abstract">
+    <h2>Abstract</h2>
+    <p><strong>RefPLC</strong> uses a single unaligned reference to restore an image at <strong>4× resolution</strong>. It first maps fine detail from the reference onto the target’s latent grid. During pixel diffusion, it measures what the reference adds to the current prediction and adjusts the correction at each location. Together, these steps recover fine texture while preserving the target’s composition.</p>
+  </div>
+</section>
+<section class="section inner" id="gallery" aria-labelledby="gallery-heading">
+  <div class="section-heading">
+    <h2 id="gallery-heading">Visual <em>gallery</em></h2>
+    <div id="gallery-options" class="switch" role="group" aria-label="Gallery benchmark">
+      <button type="button" data-set="single" aria-pressed="true">Single717</button>
+      <button type="button" data-set="external" aria-pressed="false">Face &amp; Bird</button>
+    </div>
+  </div>
+  <p class="lead">Switch from the reference to the original high-resolution target (GT) to check fine details.</p>
+  <div class="gallery-views" id="gallery-views">
+    <button type="button" data-panel="lq"><span>Input</span><span class="viewport"><img alt="Low-quality input" loading="lazy" src="assets/paper/group-lq.webp" draggable="false"></span></button>
+    <div class="gallery-middle">
+      <div id="middle-switch" class="switch" role="group" aria-label="Comparison image">
+        <button type="button" data-view="ref" aria-pressed="true" aria-controls="middle-image">Reference</button>
+        <button type="button" data-view="gt" aria-pressed="false" aria-controls="middle-image" aria-label="Ground truth"><span class="gt-long">Ground truth</span><span class="gt-short" aria-hidden="true">GT</span></button>
+      </div>
+      <button type="button" id="middle-image" data-panel="ref"><span class="sr">Reference</span><span class="viewport"><img alt="Reference" loading="lazy" src="assets/paper/group-ref.webp" draggable="false"></span></button>
+    </div>
+    <button type="button" data-panel="ours"><span>RefPLC</span><span class="viewport"><img alt="RefPLC result" loading="lazy" src="assets/paper/group-ours.webp" draggable="false"></span></button>
+  </div>
+  <div class="gallery-toolbar"><div><p id="gallery-story" aria-live="polite"></p><p id="zoom-tip" hidden>Move or tap on the input or RefPLC to inspect the same detail in both.</p></div>
+    <div class="inline-tools">
+      <button type="button" class="subtle" id="gallery-compare" aria-label="Compare the ground truth and RefPLC" aria-haspopup="dialog"><svg><use href="#i-split"/></svg>GT vs. RefPLC</button>
+      <button type="button" class="subtle" id="sync-zoom" aria-pressed="false"><svg><use href="#i-zoom"/></svg>Sync zoom</button></div>
+  </div>
+  <div id="gallery-strip" class="gallery-strip" role="group" aria-label="Gallery images"></div>
+</section>
+<div class="wash">
+<section class="section inner" id="study" aria-labelledby="study-heading">
+  <div class="eyebrow">Reference study</div>
+  <div class="section-heading">
+    <h2 id="study-heading">What does the reference <em>add?</em></h2>
+    <div class="switch" role="group" id="cases" aria-label="Reference study example">
+      <button type="button" data-case="map" aria-pressed="true">Map</button>
+      <button type="button" data-case="gong" aria-pressed="false">Gong</button>
+      <button type="button" data-case="glasses" aria-pressed="false">Glasses</button>
+    </div>
+  </div>
+  <p class="lead study-intro">The input, its caption, the seed and the trained model stay fixed. Each reference comes with its own caption.</p>
+  <div class="study-display">
+    <div class="study-head"><span>Crop PSNR <b>↑</b> <span class="unit">dB</span></span></div>
+    <div class="study-image" id="study-image"></div>
+  </div>
+  <div id="heatmaps" class="heatmaps" role="group" aria-label="Reference condition heatmaps" data-kind="mse">
+    <div class="heat-tools">
+      <div id="heat-mode" class="switch" role="group" aria-label="Heatmap view">
+        <button type="button" data-heat="mse" aria-pressed="true" aria-controls="heat-grid">Error to GT</button>
+        <button type="button" data-heat="mae" aria-pressed="false" aria-controls="heat-grid">Change from Null</button>
+      </div>
+      <span id="heat-fixed" hidden>Error to GT</span>
+      <button type="button" id="heat-compare" class="subtle" aria-label="Compare maps" title="Compare maps"><svg aria-hidden="true"><use href="#i-split"/></svg><span>Compare maps</span></button>
+    </div>
+    <div class="heat-grid" id="heat-grid">
+      <div class="heat-key">
+        <div class="heat-copy" aria-live="polite" aria-atomic="true">
+          <div id="heat-case">
+            <label class="heat-pick"><select id="heat-example" aria-label="Heatmap example">
+              <option value="map">Map</option><option value="gong">Gong</option><option value="glasses">Glasses</option>
+            </select></label>
+          </div>
+          <h3 id="heat-label">Pixel error</h3>
+          <p id="heat-explain">Darker pixels are closer to the ground truth.</p>
+        </div>
+        <div class="heat-legend">
+          <div id="heat-unit">MSE (8-bit RGB levels²)</div>
+          <img id="heat-scale" width="755" height="26" alt="" src="assets/study/mse-scale.webp" loading="lazy">
+          <div class="heat-ticks" id="heat-ticks"></div>
+        </div>
+      </div>
+      <div class="heat-tiles" id="heat-tiles"></div>
+    </div>
+  </div>
+  <div class="impact">
+    <div class="crop-gain" aria-live="polite"><strong id="crop-number">+5.731 <small>dB</small></strong><span id="crop-desc">Map crop · Top vs. Null</span></div>
+    <div><h3 id="crop-heading">Map boundaries and paper texture</h3><p id="crop-copy">With a Top reference, crop PSNR rises from 27.348 to 33.079 dB.</p></div>
+    <button id="crop-compare" type="button" class="subtle"><svg><use href="#i-split"/></svg>Compare crops</button>
+  </div>
+  <div class="study-summary">
+    <div class="study-notes">
+      <h3>Across all 90 targets</h3>
+      <p>All three reference conditions raise mean full-image PSNR over the same model without a reference (Null).</p>
+      <p>Top favors overall similarity. Medium favors local matches among the remaining candidates. Distant has the lowest global similarity of the three.</p>
+    </div>
+    <div class="gains">
+      <table class="psnr-table" aria-label="Mean full-image PSNR and gain over Null on 90 targets">
+        <thead><tr><th scope="col">Reference</th><th scope="col">PSNR ↑</th><th scope="col" colspan="2">Gain over Null</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Top</th><td>30.8553 <small>dB</small></td><td><i style="--length:100%"></i></td><td>+0.7614 <small>dB</small></td></tr>
+          <tr><th scope="row">Medium</th><td>30.7319 <small>dB</small></td><td><i style="--length:83.79%"></i></td><td>+0.6380 <small>dB</small></td></tr>
+          <tr><th scope="row">Distant</th><td>30.1697 <small>dB</small></td><td><i style="--length:9.96%"></i></td><td>+0.0758 <small>dB</small></td></tr>
+          <tr><th scope="row">Null</th><td>30.0939 <small>dB</small></td><td></td><td>Baseline</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</div>
+<section class="section inner" id="method" aria-labelledby="method-heading">
+  <div class="eyebrow">Method</div>
+  <h2 id="method-heading">One reference, <em>two corrections</em></h2>
+  <p class="lead">RefPLC recovers a latent condition once, then refines the RGB update throughout 25 sampling steps.</p>
+  <div class="architecture">
+    <div class="architecture-nav" id="architecture-nav" role="group" aria-label="Method diagrams">
+      <button type="button" data-diagram="overview" aria-pressed="true"><span>Overview</span><small>From input pair to 4× output</small></button>
+      <button type="button" data-diagram="rolt" aria-pressed="false"><span>ROLT</span><small>Once per input pair</small></button>
+      <button type="button" data-diagram="scvm" aria-pressed="false"><span>SCVM</span><small>At each velocity evaluation</small></button>
+    </div>
+    <div class="diagram-content">
+      <button type="button" class="figure" id="method-figure" data-id="overview" aria-label="Enlarge overview diagram"><img src="assets/method/flow.svg" alt="Overall architecture of RefPLC" loading="lazy"><span class="icon-btn"><svg><use href="#i-expand"/></svg></span></button>
+      <div class="step-nav" role="group" aria-label="Inspect a step in the module">
+        <button type="button" data-step="0" aria-pressed="true">Detail</button>
+        <button type="button" data-step="1" aria-pressed="false">Match</button>
+        <button type="button" data-step="2" aria-pressed="false">Gate</button>
+      </div>
+      <div class="diagram-description" aria-live="polite">
+        <div><h3 id="diagram-heading">Pixel diffusion with an unaligned reference</h3>
+        <p id="diagram-copy">ROLT transfers detail to the input’s latent grid. PiD uses this recovered condition to predict a base RGB velocity. SCVM then adjusts that velocity at each location as the image evolves.</p></div>
+      </div>
+    </div>
+  </div>
+  <details class="evidence">
+    <summary>Inside a sampling step <span class="evidence-sub">SCVM off / on</span><svg><use href="#i-plus"/></svg></summary>
+    <div class="insight">
+      <div><h3>At the same sampling state</h3><p>With the sample and base prediction fixed, SCVM improves the clean estimate in both crops. The tiger’s leg gains <strong>1.016 dB</strong> at evaluation 6. The damselfly’s wing gains <strong>0.528 dB</strong> at evaluation 16.</p>
+      </div>
+      <div id="states" class="states"></div>
+    </div>
+  </details>
+</section>
+<section class="section inner" id="results" aria-labelledby="results-heading">
+  <div class="section-heading">
+    <h2 id="results-heading">Quantitative <em>results</em></h2>
+    <div class="switch" role="group" id="result-switch" aria-label="Quantitative results">
+      <button type="button" data-tab="leaders" aria-pressed="true">Single717</button>
+      <button type="button" data-tab="single" aria-pressed="false">vs. PiD</button>
+      <button type="button" data-tab="modules" aria-pressed="false">Ablation</button>
+      <button type="button" data-tab="external" aria-pressed="false">External</button>
+    </div>
+  </div>
+  <div id="result-panels">
+    <div data-result="leaders">
+      <p class="lead">Among nine methods on Single717, RefPLC ranks first on five metrics and in the top two on ten of the eleven metrics.</p>
+      <div class="rankings">
+        <div class="rank-top">
+          <h3>Five leading scores</h3>
+          <div class="select"><select aria-label="Single717 metric" id="metric">
+            <option value="0">MUSIQ ↑</option><option value="1">NIQE ↓</option><option value="2">Q-Align ↑</option>
+            <option value="3">UniPercept-IAA ↑</option><option value="4">UniPercept-IQA ↑</option>
+          </select></div>
+        </div>
+        <ol id="rank-order" aria-live="polite" aria-label="Performance by method"></ol>
+      </div>
+      <div class="below-table"><p>Scores on the same 717 low-quality inputs. <span id="metric-note">Higher MUSIQ is better.</span></p></div>
+    </div>
+    <div data-result="single" hidden>
+      <p class="lead">RefPLC improves all 11 reported metrics over the adapted PiD baseline on the same 717 inputs.</p>
+      <div class="table-wrap">
+        <table aria-label="Single717, RefPLC and adapted PiD">
+          <thead><tr><th scope="col">Metric</th><th scope="col">Adapted PiD</th><th scope="col">RefPLC</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">PSNR <small>RGB · dB ↑</small></th><td>23.92</td><td>25.81</td><td>+1.89</td></tr>
+            <tr><th scope="row">SSIM <small>RGB ↑</small></th><td>0.6796</td><td>0.7079</td><td>+0.0283</td></tr>
+            <tr><th scope="row">LPIPS <small>VGG ↓</small></th><td>0.4731</td><td>0.4463</td><td>−0.0268</td></tr>
+            <tr><th scope="row">MUSIQ <small>↑</small></th><td>63.87</td><td>67.89</td><td>+4.02</td></tr>
+            <tr><th scope="row">NIQE <small>↓</small></th><td>6.089</td><td>5.325</td><td>−0.764</td></tr>
+          </tbody>
+          <tbody id="more-metrics" hidden>
+            <tr><th scope="row">DeQA <small>↑</small></th><td>3.749</td><td>3.964</td><td>+0.215</td></tr>
+            <tr><th scope="row">MANIQA <small>↑</small></th><td>0.2850</td><td>0.2969</td><td>+0.0119</td></tr>
+            <tr><th scope="row">Q-Align <small>↑</small></th><td>4.151</td><td>4.401</td><td>+0.250</td></tr>
+            <tr><th scope="row">UniPercept <small>IAA ↑</small></th><td>61.90</td><td>65.67</td><td>+3.77</td></tr>
+            <tr><th scope="row">UniPercept <small>IQA ↑</small></th><td>66.71</td><td>70.53</td><td>+3.82</td></tr>
+            <tr><th scope="row">VisualQuality <small>R1 ↑</small></th><td>4.172</td><td>4.345</td><td>+0.173</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="below-table"><p>Both use the same training split, 10 epochs and a frozen pixel diffusion backbone.</p>
+        <button id="more-button" type="button" class="subtle" aria-expanded="false" aria-controls="more-metrics">Show all 11 metrics</button></div>
+    </div>
+    <div data-result="modules" hidden>
+      <p class="lead">RefPLC leads the four configurations in PSNR, MUSIQ and NIQE on Single717.</p>
+      <div class="table-wrap">
+        <table aria-label="Selected ablation metrics on Single717" class="modules-table">
+          <thead><tr><th scope="col">Configuration</th><th scope="col">PSNR <small>RGB · dB ↑</small></th><th scope="col">MUSIQ ↑</th><th scope="col">NIQE ↓</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Adapted PiD</th><td>23.92</td><td>63.87</td><td>6.089</td></tr>
+            <tr><th scope="row">ROLT only</th><td>24.73</td><td>66.10</td><td>5.632</td></tr>
+            <tr><th scope="row">SCVM only</th><td>25.68</td><td>65.40</td><td>5.840</td></tr>
+            <tr><th scope="row">RefPLC</th><td>25.81</td><td>67.89</td><td>5.325</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="below-table"><p>Selected metrics for four configurations trained under the same protocol.</p></div>
+    </div>
+    <div data-result="external" hidden>
+      <p class="lead">RefPLC ranks first on eight measures across four benchmarks. Each score below leads its category among 12 configurations.</p>
+      <div class="external-highlights">
+        <div><h3>CUFED5</h3><strong>0.5588</strong><p>CLIPIQA ↑</p></div>
+        <div><h3>WR-SR</h3><strong>45.88</strong><p>FID ↓</p></div>
+        <div><h3>Bird</h3><strong>25.81 <small>dB</small></strong><p>PSNR-Y ↑</p></div>
+        <div><h3>Face</h3><strong>28.17 <small>dB</small></strong><p>PSNR-Y ↑</p></div>
+      </div>
+      <details id="external-detail" class="evidence">
+        <summary>All eight leading scores<svg><use href="#i-plus"/></svg></summary>
+        <div class="table-wrap">
+          <table aria-label="Leading external results and the next highest-ranked score for each metric">
+            <thead><tr><th scope="col">Dataset</th><th scope="col">Metric</th><th scope="col">Runner-up</th><th scope="col">RefPLC</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">CUFED5</th><td>CLIPIQA ↑</td><td>0.5538</td><td>0.5588</td></tr>
+              <tr><th scope="row">WR-SR</th><td>FID ↓</td><td>53.28</td><td>45.88</td></tr>
+              <tr><th scope="row">WR-SR</th><td>NIQE ↓</td><td>3.641</td><td>3.610</td></tr>
+              <tr><th scope="row">WR-SR</th><td>MUSIQ ↑</td><td>72.15</td><td>72.24</td></tr>
+              <tr><th scope="row">WR-SR</th><td>CLIPIQA ↑</td><td>0.7120</td><td>0.7169</td></tr>
+              <tr><th scope="row">Bird</th><td>PSNR-Y ↑</td><td>25.43</td><td>25.81</td></tr>
+              <tr><th scope="row">Bird</th><td>SSIM-Y ↑</td><td>0.7331</td><td>0.7460</td></tr>
+              <tr><th scope="row">Face</th><td>PSNR-Y ↑</td><td>27.27</td><td>28.17</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <div class="below-table"><p>Each method uses its own inference settings. PSNR (dB) and SSIM use the luminance channel. Arrows indicate the better direction.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section inner" id="dataset" aria-labelledby="dataset-heading">
+  <div class="eyebrow">Dataset</div>
+  <div class="section-heading">
+    <h2 id="dataset-heading">Single<em>717</em></h2>
+    <span class="dataset-status availability"><svg aria-hidden="true"><use href="#i-clock"/></svg>Coming soon</span>
+  </div>
+  <p class="lead">One reference per target. Seven output formats span landscape to portrait at a fixed 4× scale.</p>
+  <div class="canvases">
+    <figure><img width="800" height="457" loading="lazy" src="assets/canvases/0.webp" alt="Rooftops, 2688 × 1536"><figcaption>7∶4</figcaption></figure>
+    <figure><img width="800" height="533" loading="lazy" src="assets/canvases/1.webp" alt="Couple under yellow foliage, 2688 × 1792"><figcaption>3∶2</figcaption></figure>
+    <figure><img width="800" height="600" loading="lazy" src="assets/canvases/2.webp" alt="Skyline, 2304 × 1728"><figcaption>4∶3</figcaption></figure>
+    <figure><img width="800" height="800" loading="lazy" src="assets/canvases/3.webp" alt="Shopfront, 2048 × 2048"><figcaption>1∶1</figcaption></figure>
+    <figure><img width="600" height="800" loading="lazy" src="assets/canvases/4.webp" alt="Portrait, 1728 × 2304"><figcaption>3∶4</figcaption></figure>
+    <figure><img width="533" height="800" loading="lazy" src="assets/canvases/5.webp" alt="People in snow, 1792 × 2688"><figcaption>2∶3</figcaption></figure>
+    <figure><img width="457" height="800" loading="lazy" src="assets/canvases/6.webp" alt="Watch, 1536 × 2688"><figcaption>4∶7</figcaption></figure>
+  </div>
+  <div class="distribution" aria-hidden="true"><span style="flex:300"></span><span style="flex:145"></span><span style="flex:122"></span><span style="flex:150"></span></div>
+  <div class="breakdown"><span><b>300</b> People</span><span><b>145</b> Products</span><span><b>122</b> Scene text</span><span><b>150</b> Video frames</span></div>
+  <p class="caption">Each target contributes once to Single717. The input comes from the Real-ESRGAN degradation pipeline. The training split contains 97,589 target–reference pairs from 64,427 distinct targets.</p>
+</section>
+<section class="section inner" id="citation" aria-labelledby="citation-heading">
+  <div class="eyebrow">ICLR 2027</div>
+  <div class="section-heading">
+    <h2 id="citation-heading">Citation</h2>
+    <button type="button" id="copy" class="subtle"><svg><use href="#i-copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+  </div>
+  <pre><code id="bibtex">@inproceedings{wang2027refplc,
+  title     = {{RefPLC}: Latent Recovery and State-Conditioned Pixel Modulation for Reference-Based Super-Resolution},
+  author    = {Wang, Wenbin and Zhang, Shuo and Qu, Xiaochao and Liu, Luoqi and Liu, Ting and Liu, Yebin},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=y5Zt9Rq8J1}
+}</code></pre>
+</section>
+</main>
+<footer class="inner">
+  <a class="brand" href="#top"><img alt="" src="assets/refplc.svg" width="28" height="28">RefPLC</a>
+  <p>Beijing Jiaotong University <span>·</span> Meitu Inc. <span>·</span> Tsinghua University</p>
+  <a href="#top">Back to top</a>
+</footer>
+<dialog id="viewer" aria-labelledby="view-title">
+  <div class="view-bar"><h2 id="view-title">RefPLC</h2>
+    <div class="view-tools">
+      <button type="button" id="decrease" class="icon-btn" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+      <button type="button" id="fit" aria-label="Fit to window">Fit</button>
+      <button type="button" id="increase" class="icon-btn" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+      <button type="button" id="close" class="icon-btn" aria-label="Close viewer" autofocus><svg><use href="#i-close"/></svg></button>
+    </div>
+  </div>
+  <div id="view-body" role="group" tabindex="0" aria-label="Image viewer. Use plus and minus to zoom, then drag to move."></div>
+  <div class="view-bottom" id="view-bottom"></div>
+</dialog>
+</body>
+</html>
