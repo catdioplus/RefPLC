@@ -72,6 +72,7 @@
     const update = () => {
       const v = Number(range.value);
       stage.style.setProperty('--at', v + '%');
+      stage.style.setProperty('--split', v / 100);
       $('.left-label',stage).style.visibility = v < 18 ? 'hidden' : 'visible';
       $('.right-label',stage).style.visibility = v > 79 ? 'hidden' : 'visible';
       range.setAttribute('aria-valuetext', Math.round(v)+'% '+labels[0]+', '+Math.round(100-v)+'% '+labels[1]);
@@ -104,11 +105,14 @@
   const scenes = [
     ['mask','Masked portrait','The eyes, mask boundary and strands of hair.',45,'50% 3%'],
     ['songbird','Songbird','The detail of the wing feathers and the outline of the bird.',39,'50% 31%'],
-    ['numerals','Numerals','Fine strokes and interior gaps in the hanging numerals.',47,'50% 48%']
+    ['numerals','Numerals','Fine strokes and interior gaps in the hanging numerals.',47,'50% 48%'],
+    ['heron','Bird','The contour of the eye and the fine feathers along the neck.',20,'50% 0%'],
+    ['portrait','Portrait','The iris, the edge of the eyelid and the original expression.',20,'50% 49%']
   ];
   const details={
     mask:'the eyes and the mask edge',
-    songbird:'fine feathers along the wing', numerals:'strokes and gaps in the numerals'
+    songbird:'fine feathers along the wing', numerals:'strokes and gaps in the numerals',
+    heron:'the eye and neck feathers', portrait:'the iris and eyelid contours'
   };
   const thumbButton = (label,src,selected) => {
     const button = document.createElement('button');
@@ -123,6 +127,11 @@
     const [key,name,,split,focus] = scenes[i];
     main.style.setProperty('--focus',focus);
     main.dataset.scene=key;
+    // Keep the paper's inset and its source region visible in square comparisons.
+    const full = !creative && (key==='heron' || key==='portrait');
+    main.toggleAttribute('data-full',full);
+    if(full) main.style.setProperty('--backdrop','url("'+$('.after',main).src+'")');
+    else main.style.removeProperty('--backdrop');
     cite('#hero-source',source[key]);
     slider.value=split; slider.dispatchEvent(new Event('input'));
     $('#frame-title').textContent=name;
@@ -621,6 +630,7 @@
     ratio=img.naturalWidth/img.naturalHeight;
     if(other){
       const stage=document.createElement('div');stage.className='comparison';
+      if(!labels && main.hasAttribute('data-full')) stage.setAttribute('data-full','');
       const mask=document.createElement('div');mask.className='mask';
       const lq=new Image();lq.alt=labels?.[0]||'Input';lq.src=other;lq.draggable=false;mask.append(lq);
       stage.append(img,mask);
