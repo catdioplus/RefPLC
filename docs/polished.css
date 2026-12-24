@@ -174,18 +174,14 @@
   .stats{padding-block:24px}
 }
 
-/* The pending state is legible without hovering or following a placeholder. */
-.resources .dataset-label{display:grid;place-items:center;line-height:1.13;gap:2px}
-.dataset-label .availability{font-weight:490;font-size:.71rem;letter-spacing:.005em;color:#ffc0d8}
-.dataset-status{display:inline-flex;align-items:center;gap:7px;font-size:.9rem;color:#f4bbd4;font-weight:520;border:1px solid #f89ec239;background:#fd87b50e;padding:7px 13px;border-radius:100px}
-.dataset-status svg{height:16px;width:16px}
+/* Keep the original button footprint with a single centered line. */
+.resources .dataset-label{line-height:1.13;text-align:center}
+.resources .dataset-link[aria-disabled] .dataset-label{min-inline-size:4.38rem}
 @media(max-width:700px){
-  .dataset-label .availability{font-size:.655rem}
-  .dataset-status{font-size:.8rem;padding:6px 10px;gap:5px}
-  .dataset-status svg{width:14px;height:14px}
+  .resources .dataset-link[aria-disabled] .dataset-label{min-inline-size:4.04rem}
 }
 @media(max-width:374px){
   .resources .action{padding-inline:8px;gap:4px}
   .resources .dataset-link[aria-disabled] svg{display:none}
-  .dataset-label .availability{font-size:.64rem}
+  .resources .dataset-link[aria-disabled] .dataset-label{min-inline-size:3.95rem}
 }
