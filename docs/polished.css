@@ -174,14 +174,10 @@
   .stats{padding-block:24px}
 }
 
-/* Keep the original button footprint with a single centered line. */
+/* Match the adjacent BibTeX button while the dataset URL is empty. */
+.resources .dataset-link[aria-disabled]{color:inherit;background:rgba(23,23,33,.76);border-color:#ffffff30}
 .resources .dataset-label{line-height:1.13;text-align:center}
-.resources .dataset-link[aria-disabled] .dataset-label{min-inline-size:4.38rem}
-@media(max-width:700px){
-  .resources .dataset-link[aria-disabled] .dataset-label{min-inline-size:4.04rem}
-}
 @media(max-width:374px){
   .resources .action{padding-inline:8px;gap:4px}
   .resources .dataset-link[aria-disabled] svg{display:none}
-  .resources .dataset-link[aria-disabled] .dataset-label{min-inline-size:3.95rem}
 }
