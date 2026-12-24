@@ -17,7 +17,7 @@
 <meta name="description" content="RefPLC uses one unaligned reference to restore an image at 4× resolution. Explore interactive comparisons, reference conditions, latent recovery and pixel modulation.">
 <link rel="icon" href="assets/refplc.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css?v=c2897ba73c">
-<link rel="stylesheet" href="polished.css?v=555bbcf36f">
+<link rel="stylesheet" href="polished.css?v=8d72f2f362">
 <script src="links.js?v=92fc0f5872" defer></script>
 <script src="main.js?v=5ebad37e42" defer></script>
 </head>
@@ -56,14 +56,23 @@
     <div class="frame cover">
       <div class="identity">
         <h1 id="title"><span class="wordmark">Ref<span>PLC</span><span class="sr">:</span></span> <span class="paper-title"><span>Latent Recovery and <span>State-Conditioned</span></span> <span>Pixel Modulation for <span>Reference-Based</span></span> <span>Super-Resolution</span></span></h1>
+        <p class="acceptance">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3.1 6.55 7.15.93-5.24 4.99 1.33 7.12L12 18.08l-6.34 3.51 1.33-7.12-5.24-4.99 7.15-.93Z"/></svg>
+          Accepted at
+          <strong>ICLR 2027<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m2 7 1.6-5M6.5 9.5l5-5M9 14l5-1.6"/></svg></strong>
+        </p>
         <div class="byline">
           <div class="authors">
-            <span>Wenbin Wang<sup>1</sup></span><span>Shuo Zhang<sup>1</sup></span><span>Xiaochao Qu<sup>2</sup></span>
-            <span>Luoqi Liu<sup>3</sup></span><span>Ting Liu<sup>2</sup></span><span>Yebin Liu<sup>4</sup></span>
+            <span>Wenbin Wang<sup aria-describedby="internship">1,2,*</sup></span><span>Shuo Zhang<sup>1</sup></span><span>Xiaochao Qu<sup>2</sup></span>
+            <span>Luoqi Liu<sup>3</sup></span><span>Ting Liu<sup aria-describedby="correspondence">2,†</sup></span><span>Yebin Liu<sup aria-describedby="correspondence">4,†</sup></span>
           </div>
           <div class="institutes">
             <span><sup>1</sup> Beijing Jiaotong University, CN</span><span><sup>2</sup> Meitu Inc., CN</span>
             <span><sup>3</sup> Meitu Inc., HK</span><span><sup>4</sup> Tsinghua University, CN</span>
+          </div>
+          <div class="author-notes">
+            <p id="internship"><sup>*</sup> Work done while interning at MT Lab, Meitu Inc.</p>
+            <p id="correspondence"><sup>†</sup> Corresponding authors.</p>
           </div>
         </div>
         <div class="resources">
@@ -341,7 +350,7 @@
   <div class="section-heading">
     <h2 id="dataset-heading">Single<em>717</em></h2>
   </div>
-  <p class="lead">One reference per target. Seven output formats span landscape to portrait at a fixed 4× scale.</p>
+  <p class="lead">Each of the 717 targets has one reference. All seven aspect ratios use 4× upscaling.</p>
   <div class="canvases">
     <figure><img width="800" height="457" loading="lazy" src="assets/canvases/0.webp" alt="Rooftops, 2688 × 1536"><figcaption>7∶4</figcaption></figure>
     <figure><img width="800" height="533" loading="lazy" src="assets/canvases/1.webp" alt="Couple under yellow foliage, 2688 × 1792"><figcaption>3∶2</figcaption></figure>
@@ -352,8 +361,68 @@
     <figure><img width="457" height="800" loading="lazy" src="assets/canvases/6.webp" alt="Watch, 1536 × 2688"><figcaption>4∶7</figcaption></figure>
   </div>
   <div class="distribution" aria-hidden="true"><span style="flex:300"></span><span style="flex:145"></span><span style="flex:122"></span><span style="flex:150"></span></div>
-  <div class="breakdown"><span><b>300</b> People</span><span><b>145</b> Products</span><span><b>122</b> Scene text</span><span><b>150</b> Video frames</span></div>
-  <p class="caption">Each target contributes once to Single717. The input comes from the Real-ESRGAN degradation pipeline. The training split contains 97,589 target–reference pairs from 64,427 distinct targets.</p>
+  <div class="breakdown">
+    <span><b>300</b> People <small>41.84%</small></span>
+    <span><b>145</b> Products <small>20.22%</small></span>
+    <span><b>122</b> Scene text <small>17.02%</small></span>
+    <span><b>150</b> Video frames <small>20.92%</small></span>
+  </div>
+  <p class="split-note">Video frames use the Top reference. All methods share the same inputs from the Real-ESRGAN degradation pipeline.</p>
+  <div class="split-stats">
+    <div>
+      <h3>Training split</h3>
+      <dl>
+        <div><dt>Distinct targets</dt><dd>64,427</dd></div>
+        <div><dt>Target–reference pairs</dt><dd>97,589</dd></div>
+      </dl>
+      <p>Each still image has one reference. Each video frame is paired separately with Top, Medium and Distant references.</p>
+    </div>
+    <div>
+      <h3>Reference study</h3>
+      <dl>
+        <div><dt>Distinct targets</dt><dd>90</dd></div>
+        <div><dt>Target–reference pairs</dt><dd>270</dd></div>
+      </dl>
+      <p>We test each target with three references, one at a time. A separate control uses the same 90 targets without a reference (Null).</p>
+    </div>
+  </div>
+  <details class="evidence data-details">
+    <summary>Training counts and image sizes<svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+    <div class="data-tables">
+      <div>
+        <h3 id="training-counts">Training data by category</h3>
+        <div class="table-wrap">
+          <table aria-labelledby="training-counts">
+            <thead><tr><th scope="col">Category</th><th scope="col">Targets</th><th scope="col">Pairs</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">People</th><td>34,109</td><td>34,109</td></tr>
+            <tr><th scope="row">Products</th><td>3,909</td><td>3,909</td></tr>
+            <tr><th scope="row">Scene text</th><td>9,828</td><td>9,828</td></tr>
+            <tr><th scope="row">Video frames</th><td>16,581</td><td>49,743</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td>64,427</td><td>97,589</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 id="image-sizes">4× image sizes <small>width × height in pixels</small></h3>
+        <div class="table-wrap">
+          <table aria-labelledby="image-sizes">
+            <thead><tr><th scope="col">Ratio</th><th scope="col">Input</th><th scope="col">Target</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">7∶4</th><td>672 × 384</td><td>2688 × 1536</td></tr>
+            <tr><th scope="row">3∶2</th><td>672 × 448</td><td>2688 × 1792</td></tr>
+            <tr><th scope="row">4∶3</th><td>576 × 432</td><td>2304 × 1728</td></tr>
+            <tr><th scope="row">1∶1</th><td>512 × 512</td><td>2048 × 2048</td></tr>
+            <tr><th scope="row">3∶4</th><td>432 × 576</td><td>1728 × 2304</td></tr>
+            <tr><th scope="row">2∶3</th><td>448 × 672</td><td>1792 × 2688</td></tr>
+            <tr><th scope="row">4∶7</th><td>384 × 672</td><td>1536 × 2688</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </details>
 </section>
 <section class="section inner" id="citation" aria-labelledby="citation-heading">
   <div class="eyebrow">ICLR 2027</div>

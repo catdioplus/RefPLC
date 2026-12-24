@@ -181,3 +181,100 @@
   .resources .action{padding-inline:8px;gap:4px}
   .resources .dataset-link[aria-disabled] svg{display:none}
 }
+
+/* Conference line between the title and the byline. */
+.acceptance{
+  display:flex;align-items:center;gap:.45em;margin-top:1.12em;
+  font:550 clamp(1rem,1.32vw,1.3rem)/1.35 var(--title);letter-spacing:-.02em;
+}
+.acceptance>svg{width:1.08em;height:1.08em;fill:#ffda92;stroke:#ffda92;stroke-width:1.4}
+.acceptance strong{
+  position:relative;padding:.1em .52em .13em;border-radius:.45em;
+  color:#ffda92;background:#ffbe531c;font-weight:800;letter-spacing:.005em;
+}
+.acceptance strong svg{position:absolute;right:-.5em;top:-.57em;width:.84em;height:.84em;stroke-width:2.1}
+.acceptance+.byline{margin-top:clamp(16px,1.4vw,22px)}
+@media(max-width:980px){
+  .acceptance{justify-content:center;margin-top:17px}
+  .acceptance+.byline{margin-top:14px}
+}
+
+.authors sup[aria-describedby]{letter-spacing:.025em}
+.author-notes{
+  margin-top:10px;color:var(--body);font-size:clamp(.78rem,.94vw,.93rem);
+  line-height:1.55;letter-spacing:-.005em;text-wrap:balance;
+}
+.author-notes sup{font-size:.9em;margin:0 .16em 0 0;vertical-align:.18em}
+@media(min-width:981px) and (max-width:1024px){
+  .acceptance{margin-top:14px}
+  .acceptance+.byline{margin-top:13px}
+  .author-notes{margin-top:7px}
+  .identity:has(.acceptance) .resources{margin-top:18px}
+}
+@media(max-width:980px){
+  .author-notes{font-size:.79rem}
+}
+@media(max-width:424px){
+  .authors{display:grid;grid-template-columns:repeat(3,max-content);column-gap:clamp(7px,2.6vw,11px)}
+  .author-notes{font-size:.76rem}
+}
+@media(max-width:354px){
+  .authors{font-size:.814rem;column-gap:7px}
+  .author-notes{font-size:.75rem}
+}
+
+/* Single717, the training split and the separate reference study. */
+#dataset .breakdown small{font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#dataset .split-note,.split-stats p{
+  font-size:.975rem;line-height:1.6;color:var(--muted);text-wrap:pretty;
+}
+#dataset .split-note{margin-top:20px}
+.split-stats,.data-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%}
+.split-stats{
+  position:relative;border-top:1px solid var(--line);margin-top:34px;padding-top:32px;
+}
+.split-stats::before{content:"";position:absolute;left:50%;top:32px;bottom:0;width:1px;background:var(--line)}
+.split-stats dl{display:flex;gap:clamp(32px,4.3vw,64px);margin:17px 0}
+.split-stats dl>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:3px}
+.split-stats dt{color:var(--body);font-size:.94rem;line-height:1.4}
+.split-stats dd{margin:0;font:620 clamp(1.9rem,2.75vw,2.65rem)/1.16 var(--number);letter-spacing:-.045em;color:#ff99b9}
+.split-stats p{max-width:56ch}
+.data-details summary{gap:12px;padding-right:.32em}
+.data-details summary svg{color:var(--pink)}
+.data-tables{padding-block:28px 8px}
+.data-tables h3{font-size:1.08rem;letter-spacing:-.02em}
+.data-tables h3 small{display:inline-block;color:var(--muted);font:450 .85rem/1.4 var(--number);letter-spacing:normal;margin-left:.4em}
+.data-tables .table-wrap{margin-top:16px}
+.data-tables :is(th,td){padding:11px clamp(12px,1.35vw,20px)}
+.data-tables tfoot :is(th,td){font-weight:630;border:0;border-top:1px solid var(--line)}
+@media(max-width:1120px){
+  #dataset .breakdown span{gap:6px}
+}
+@media(max-width:1010px){
+  #dataset .breakdown{gap:14px}
+  #dataset .breakdown span{display:grid;grid-template-columns:auto auto 1fr;column-gap:7px;row-gap:0}
+  #dataset .breakdown small{grid-column:2/4}
+  .split-stats dt{font-size:.875rem}
+  .split-stats dl{gap:7%}
+  .data-tables{gap:3.5%}
+  .data-tables :is(th,td){padding:10px 8px;font-size:.9rem}
+}
+@media(max-width:760px){
+  #dataset .breakdown{grid-template-columns:1fr 1fr;gap:15px 10px}
+  #dataset .breakdown small{font-size:.84rem}
+  .split-stats,.data-tables{grid-template-columns:1fr;gap:24px}
+  .split-stats{margin-top:24px;padding-top:24px}
+  .split-stats::before{display:none}
+  .split-stats dl{display:grid;grid-template-columns:.85fr 1.15fr;gap:10px;margin:12px 0}
+  .split-stats p{max-width:none}
+  .split-stats>div+div{border-top:1px solid var(--line);padding-top:24px}
+  #dataset .split-note,.split-stats p{font-size:.925rem}
+  .data-details summary{font-size:.96rem}
+  .data-tables :is(th,td){padding:10px clamp(7px,2.5vw,16px);font-size:clamp(.79rem,3.45vw,.94rem)}
+}
+@media(max-width:374px){
+  #dataset .breakdown span{font-size:.83rem;column-gap:5px}
+  #dataset .breakdown b{font-size:1.1rem}
+  .data-tables h3 small{display:block;margin:5px 0 0}
+}
+
